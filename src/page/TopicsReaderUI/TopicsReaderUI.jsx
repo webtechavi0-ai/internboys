@@ -11,7 +11,7 @@ export default function TopicsApp() {
   const [selectedSubTopic, setSelectedSubTopic] = useState(DATA[SAMPLE_TOPICS[0]][0]);
 
   return (
-    <div className=" justify-between w-full flex flex-row bg-[#0B0E14] text-gray-100">
+    <div className="hidden sm:flex justify-between w-full bg-[#0B0E14] text-gray-100">
       <Sidebar
         topics={SAMPLE_TOPICS}
         selectedTopic={selectedTopic}

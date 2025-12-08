@@ -1,23 +1,43 @@
-const SelectField = ({ label, name, options, value, onChange, required }) => (
-  <div>
-    <label className="block text-sm font-semibold text-slate-700 mb-2">
-      {label} {required && "*"}
-    </label>
-    <select
-      name={name}
-      required={required}
-      value={value}
-      onChange={onChange}
-      className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500/20 bg-white"
-    >
-      <option value="">Select {label}</option>
-      {options.map((opt) => (
-        <option key={opt} value={opt}>
-          {opt}
+// SelectField.jsx
+import React from "react";
+
+const SelectField = ({
+  label,
+  name,
+  value,
+  onChange,
+  options = [],
+  required = false,
+  ...props
+}) => {
+  return (
+    <div className="w-full">
+      <label
+        htmlFor={name}
+        className="block text-sm font-medium text-gray-700 mb-1"
+      >
+        {label} {required && <span className="text-red-500">*</span>}
+      </label>
+      <select
+        id={name}
+        name={name}
+        value={value}
+        onChange={onChange}
+        required={required}
+        className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+        {...props}
+      >
+        <option value="" disabled>
+          Select an option
         </option>
-      ))}
-    </select>
-  </div>
-);
+        {options.map((option, index) => (
+          <option key={option.value || index} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+};
 
 export default SelectField;
