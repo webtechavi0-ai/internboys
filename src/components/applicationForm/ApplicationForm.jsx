@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Send, X } from "lucide-react";
+import { CheckCircle, Send, X } from "lucide-react";
 import SkillTagInput from "./SkillTagInput";
 import { Helmet } from "react-helmet-async";
 import TextAreaField from "../../customComponent/TextAreaField";
 import InputField from "../../customComponent/InputField";
 import SelectField from "../../customComponent/SelectField";
-import submitForm from "../../AiComponent&Fucntion/emailSendingFunction";
 import api from "../../services/api";
+import Modal from "../../customComponent/modal/Modal";
 
 export default function ApplicationForm() {
   const [skills, setSkills] = useState([]);
@@ -54,6 +54,19 @@ export default function ApplicationForm() {
     try {
       await api.post('/users/apply', dataToSend);
       console.log('Application submitted successfully');
+      setFormData({
+        fullName: "",
+        email: "",
+        phone: "",
+        college: "",
+        year: "",
+        major: "",
+        areaOfInterest: "",
+        experience: "",
+        motivation: "",
+      });
+      setSkills([]);
+      setResumeFile(null);
     } catch (error) {
       console.error('Application submission failed:', error);
     }
@@ -173,6 +186,15 @@ export default function ApplicationForm() {
           </form>
         </div>
       </div>
+      <Modal isOpen={isSubmitted} onClose={() => setIsSubmitted(false)}>
+        <div className="p-6 text-center">
+          <CheckCircle className="mx-auto h-12 w-12 text-green-500" />
+          <h3 className="mt-4 text-lg font-medium text-gray-900">Application Submitted!</h3>
+          <p className="mt-2 text-sm text-gray-500">
+            Thank you for your application. We'll get back to you soon.
+          </p>
+        </div>
+      </Modal>
     </section>
   );
 }

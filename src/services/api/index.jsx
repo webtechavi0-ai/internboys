@@ -3,8 +3,8 @@ import axios from "axios";
 const api = axios.create({
   baseURL:
     import.meta.env.VITE_API_URL ||
-    "https://web-developement-backend.vercel.app/v1",
-    // "http://localhost:3001/v1",
+    // "https://web-developement-backend.vercel.app/v1",
+    "http://localhost:3001/v1",
   timeout: 15000,
 });
 
